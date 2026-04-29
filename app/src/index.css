@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 97%;
+    --foreground: 220 20% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+    --primary: 16 55% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 40 25% 94%;
+    --secondary-foreground: 220 20% 10%;
+    --muted: 40 20% 94%;
+    --muted-foreground: 220 10% 45%;
+    --accent: 40 25% 94%;
+    --accent-foreground: 220 20% 10%;
+    --destructive: 4 67% 47%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 38 14% 90%;
+    --input: 38 14% 90%;
+    --ring: 16 55% 50%;
+    --radius: 0.875rem;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-gradient-to-br from-sand via-cream to-white text-foreground font-sans antialiased;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-4 bg-terracotta text-white font-semibold text-[0.9375rem] rounded-2xl transition-all duration-300 hover:bg-terracotta-dark hover:shadow-terracotta hover:-translate-y-0.5 active:translate-y-0 relative overflow-hidden;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-4 bg-white/80 backdrop-blur-sm border border-terracotta/20 text-terracotta font-semibold text-[0.9375rem] rounded-2xl transition-all duration-300 hover:bg-terracotta/5 hover:border-terracotta/40 hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-transparent text-foreground font-medium text-sm rounded-xl transition-all duration-200 hover:bg-white/60 active:scale-[0.98];
+  }
+
+  .card-glass {
+    @apply bg-white/70 backdrop-blur-xl border border-white/40 rounded-3xl p-6 shadow-glass transition-all duration-300;
+  }
+
+  .card-glass:hover {
+    @apply bg-white/90 shadow-card-hover -translate-y-1 border-white/60;
+  }
+
+  .card-solid {
+    @apply bg-white rounded-3xl p-6 shadow-card border border-border/50 transition-all duration-300;
+  }
+
+  .card-solid:hover {
+    @apply shadow-card-hover -translate-y-1;
+  }
+
+  .input-modern {
+    @apply w-full bg-white/80 backdrop-blur-sm border border-border/60 rounded-2xl px-5 py-4 text-base font-normal transition-all duration-300 placeholder:text-gray-400 focus:border-terracotta/50 focus:ring-[3px] focus:ring-terracotta/10 focus:bg-white focus:shadow-sm focus:outline-none;
+  }
+
+  .glass-header {
+    @apply bg-white/60 backdrop-blur-2xl border-b border-white/40 shadow-sm;
+  }
+
+  .section-padding {
+    @apply px-5 sm:px-8 lg:px-12 xl:px-16;
+  }
+
+  .container-max {
+    @apply max-w-[1200px] mx-auto;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-terracotta via-terracotta-dark to-cedar bg-clip-text text-transparent;
+  }
+
+  .gradient-bg {
+    @apply bg-gradient-to-br from-terracotta/90 via-terracotta to-cedar/90;
+  }
+
+  .gradient-bg-light {
+    @apply bg-gradient-to-br from-terracotta-50 via-cream to-cedar-50;
+  }
+
+  .blob {
+    @apply absolute rounded-full blur-[100px] opacity-30 pointer-events-none;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
